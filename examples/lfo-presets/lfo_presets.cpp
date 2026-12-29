@@ -8,7 +8,8 @@
 //   turn     the blue knob picks an LFO as ever; the second loads the preset under the cursor. Turned left past the
 //            first preset, the second knob brings back the LFO as it was when the list opened, or as the unit gives it.
 //   name     T1 and T4 are the browser's own; the write behind them goes to our files, not to the list of sounds.
-//   save     T4 held: the unit's own popup and times (0.6 s, 2 s), its own names (year-day#number).
+//   save     T4 held: the unit's own popup and times (0.6 s, 2 s), its own names (year-day#number). The badge
+//            is that of the unit's LFO OFF notice, drawn from the unit's own picture.
 //
 // A preset is the kind and the eight settings, as the unit writes them in a sound's file (lfo_type, lfo_params). They mean
 // the same on a synth and on a drum sound: both see the same presets. Another pack's LFO joins with lfo_presets.h.
@@ -110,7 +111,7 @@ u32 lfo_presets_shift_key(u32, const u32*) OP1F_NAMED("lfo_presets_shift_key");
 void lfo_presets_turn(u32, u32, int) OP1F_NAMED("lfo_presets_turn");
 extern const void* const lfo_presets_observer_table[] OP1F_NAMED("lfo_presets_observer_table");
 extern u32 lfo_presets_real OP1F_NAMED("lfo_presets_real");              // the unit's own observer, for the functions passed on
-extern char lfo_presets_format[4] OP1F_NAMED("lfo_presets_format");     // how the save popup prints its number
+void lfo_presets_popup(u32, u32) OP1F_NAMED("lfo_presets_popup");
 // The rooms the loader fills with the instructions our jumps displace: the firmware's functions, whole.
 extern const u8 lfo_presets_key_room[] OP1F_NAMED("lfo_presets_key_room");
 extern const u8 lfo_presets_shift_key_room[] OP1F_NAMED("lfo_presets_shift_key_room");
@@ -118,7 +119,6 @@ extern const u8 lfo_presets_turn_room[] OP1F_NAMED("lfo_presets_turn_room");
 extern const u8 lfo_presets_name_room[] OP1F_NAMED("lfo_presets_name_room");
 }
 u32 lfo_presets_real;
-char lfo_presets_format[4] = { '%', 'i', 0, 0 };
 
 static u32 length(const char* s) { u32 n = 0; while (s[n]) ++n; return n; }
 static bool same(const char* a, const char* b) { while (*a && *a == *b) { ++a; ++b; } return *a == *b; }
@@ -673,6 +673,33 @@ static void hold(const Op1fFrame* now) {
     if (save(kind, place, at, text)) SAVED(); else SAVE_FULL(OUR_SLOT, side == 0u);
 }
 
+// The save popup drawn, by the unit itself. While it is ours, the sound's badge (its icon and number) is left out, and the
+// badge of the unit's own LFO OFF notice laid there: the same box at the same place, the first part of the group "lfo" in
+// lfo_popup.svg (the words are the second). Nothing of the two pictures is changed.
+#define SHOWN(part) B((part) + 0x5cu)
+enum : u32 { MATRIX = 0x0802fec8u, NOTICE = 0x84c9adb8u, PARTS = 0x48 };   // the screen's matrix; the notice; a group's parts: from, to
+static u32 badge;                                                   // 1: another picture in its place, no badge
+static void show_parts(u32 group, u8 shown) {
+    if (group != 0u) for (u32 p = W(group + PARTS); p != W(group + PARTS + 4u); p += 4u) SHOWN(W(p)) = shown;
+}
+extern "C" void lfo_presets_popup(u32 screen, u32 time) {
+    if (W(POPUP_SLOT) == OUR_SLOT && badge == 0u) {
+        u32 group = W(NOTICE + 4u) != 0u ? FN(u32 (*)(u32, const char*, u32), 0x8fc25cc0u)(NOTICE, "lfo", 1) : 0u;
+        badge = group != 0u && W(group + PARTS) != W(group + PARTS + 4u) ? W(W(group + PARTS)) : 1u;
+    }
+    bool mine = W(POPUP_SLOT) == OUR_SLOT && badge > 1u;
+    if (mine) { show_parts(W(screen + 0x1cu), 0); show_parts(W(screen + 0x20u), 0); }   // the synth's, the drum's
+    FN(void (*)(u32, u32), 0x8fc6396cu)(screen, time);
+    if (!mine) return;
+    show_parts(W(screen + 0x1cu), 1);
+    show_parts(W(screen + 0x20u), 1);
+    u32 how[12];                                                    // as the unit draws a picture: it (for its colours), the matrix, no offset
+    how[0] = W(NOTICE + 4u);
+    for (u32 i = 0; i < 9u; ++i) how[1u + i] = W(MATRIX + i * 4u);
+    how[10] = how[11] = 0;
+    FN(void (*)(u32, const u32*), W(W(badge) + 8u))(badge, how);
+}
+
 extern "C" void lfo_presets_frame(const Op1fFrame* now) OP1F_NAMED("lfo_presets_frame");
 extern "C" void lfo_presets_frame(const Op1fFrame* now) {
     begin();
@@ -682,8 +709,4 @@ extern "C" void lfo_presets_frame(const Op1fFrame* now) {
     u32 w = want;
     if (w != 0u) { want = 0; load_guest(w, want_place); }
     hold(now);
-    bool mine = W(POPUP_SLOT) == OUR_SLOT;                          // the popup's draw follows on this thread
-    lfo_presets_format[0] = mine ? 'l' : '%';
-    lfo_presets_format[1] = mine ? 'f' : 'i';
-    lfo_presets_format[2] = mine ? 'o' : 0;
 }

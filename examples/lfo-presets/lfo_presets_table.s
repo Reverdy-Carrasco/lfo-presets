@@ -16,7 +16,7 @@ op1f_boot_table:
     .long 0x00080014, 0x8c0c0d28, lfo_presets_shift_key, 0x938137b8, lfo_presets_shift_key_room    /* No folder of sounds is made from our rows; everything else goes on through the room. */
     .long 0x00080014, 0x8c0bf4b8, lfo_presets_turn, 0x8e2c6a48, lfo_presets_turn_room    /* Over our rows the second knob loads a preset; any other list goes on through the room. */
     .long 0x00080014, 0x8d4ff18c, lfo_presets_name, 0xbc20d369, lfo_presets_name_room    /* A preset of an LFO is renamed among ours; a sound goes on through the room. */
-    .long 0x00000015, 0x8fc63df2, lfo_presets_format, 0x58ae05bc, 0    /* The same format, or the letters LFO while the popup is ours. */
+    .long 0x00000010, 0x848d7898, lfo_presets_popup, 0x9ba9a7c1, 0    /* The unit's own draw; while the popup is ours, with the badge of the unit's LFO OFF notice. */
 .size op1f_boot_table, .-op1f_boot_table
 .global op1f_boot_table_end
 .type op1f_boot_table_end, STT_OBJECT

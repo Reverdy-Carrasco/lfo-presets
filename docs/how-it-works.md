@@ -10,7 +10,7 @@ It changes seven places of the firmware. The loader checks each place before cha
 | `0x8c0bff14`, `0x8c0c0d28` | A key in the browser, without and with SHIFT |
 | `0x8c0bf4b8` | A knob turned in the browser |
 | `0x8d4ff18c` | Confirms a name: renames our file instead of a sound |
-| `0x8fc63df2` | The format of the slot number in the SAVING popup: prints LFO instead |
+| `0x848d7898` | Draws the SAVING popup: lays the unit's own LFO badge in the place of a sound's |
 
 Source: `lfo_presets.cpp`, `lfo_presets.s`.
 
@@ -18,6 +18,7 @@ Source: `lfo_presets.cpp`, `lfo_presets.s`.
 - **The data.** A preset is the LFO's name and its eight settings, as the firmware writes them in a sound's file (`lfo_type`, `lfo_params`).
 - **Loading.** The settings of the unit's own LFOs stay in memory. They go onto the sound on the key thread, through the firmware's own functions.
 - **Damaged files.** The firmware's JSON reader stops the unit when a value has an unexpected type, so the pack reads its files itself.
+- **The badge** comes from the picture of the unit's own LFO OFF notice, `lfo_popup.svg`. The pack draws that one part, and changes nothing in the picture.
 - **T4 held.** On an LFO's page, the pack holds the key press back and gives it to the firmware on release, unless the popup has shown.
 - **An LFO of another pack** that has not joined keeps T4 to itself.
 - **Threads.** The browser runs on the key thread. Files, joined LFOs and the popup belong to the display thread.

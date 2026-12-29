@@ -1,7 +1,7 @@
 {
   "about": "Presets for the LFOs, as the unit has them for its sounds. Shift and T4: the presets of each LFO stand in ochre beside it; the second knob loads them, T1 renames, T4 deletes. T4 held for two seconds saves. Other packs' LFOs join with lfo_presets.h.",
   "name": "lfo presets",
-  "version": 1,
+  "version": 2,
   "interface": 1,
   "build": "build_lfo_presets",
   "sources": [

@@ -4,7 +4,7 @@ An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (
 
 | Hold T4 to save | SHIFT + T4 to load |
 |---|---|
-| ![The unit's own popup says SAVED](docs/images/saved.png) | ![The list of LFOs in blue, with the presets of VALUE in ochre](docs/images/list.png) |
+| ![The unit's own popup says SAVED, with the badge of LFO OFF](docs/images/saved.png) | ![The list of LFOs in blue, with the presets of VALUE in ochre](docs/images/list.png) |
 
 *Captured in the op1emu emulator.*
 
@@ -47,7 +47,7 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 1, 29 December 2026. Validated on a real OP-1 Field**, after tests in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
+**Version 2, 29 December 2026. Validated on a real OP-1 Field**, after tests in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
 
 Checked in the emulator:
 

@@ -56,11 +56,11 @@
    "name": "The entry of the function that writes a sound's new name into the list of sounds."
   },
   {
-   "address": "0x8fc63df2",
-   "length": 8,
-   "sum": "0x58ae05bc",
+   "address": "0x848d7898",
+   "length": 4,
+   "sum": "0x9ba9a7c1",
    "group": "lfo presets",
-   "name": "In the save popup's draw: the load of the address of the format its number is printed with."
+   "name": "In the save popup's table of functions: its draw."
   }
  ],
  "image": [],
@@ -115,10 +115,10 @@
      "does": "A preset of an LFO is renamed among ours; a sound goes on through the room."
     },
     {
-     "address": "0x8fc63df2",
-     "form": "load",
-     "target": "lfo_presets_format",
-     "does": "The same format, or the letters LFO while the popup is ours."
+     "address": "0x848d7898",
+     "form": "word",
+     "target": "lfo_presets_popup",
+     "does": "The unit's own draw; while the popup is ours, with the badge of the unit's LFO OFF notice."
     }
    ]
   }

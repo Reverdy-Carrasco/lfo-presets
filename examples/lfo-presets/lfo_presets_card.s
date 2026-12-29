@@ -21,7 +21,7 @@ op1f_card_lfo_presets_level:
 .global op1f_card_lfo_presets
 .type op1f_card_lfo_presets, STT_OBJECT
 op1f_card_lfo_presets:
-    .long 0x44524143, 64, 6, 1
+    .long 0x44524143, 64, 6, 2
     .ascii "lfo presets"
     .fill 5, 1, 0
     .long lfo_presets_frame
