@@ -1,0 +1,126 @@
+{
+ "schema": 2,
+ "id": "op1f-1.7.3-lfo-presets",
+ "device": "OP-1 Field",
+ "firmware_version": "1.7.3+0",
+ "cpu": "bf703",
+ "about": [
+  "The seven places where the pack `lfo presets` changes OS 1.7.3+0 of the OP-1 Field. No byte of the firmware is in this file.",
+  "tools/table_build.py writes lfo_presets_table.s from it."
+ ],
+ "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
+ "stock_bytes": 2079016,
+ "module_base": "0x8d2e4234",
+ "reserved_bytes": 2097152,
+ "patches": [
+  {
+   "address": "0x8c0d6382",
+   "length": 8,
+   "sum": "0x96588af9",
+   "group": "lfo presets",
+   "name": "In the opening of a synth sound's list of LFOs: the call of the browser, with the move before it and the stack given back behind it."
+  },
+  {
+   "address": "0x8c0b7606",
+   "length": 8,
+   "sum": "0xc0b6c935",
+   "group": "lfo presets",
+   "name": "In the opening of a drum sound's list of LFOs: the same call."
+  },
+  {
+   "address": "0x8c0bff14",
+   "length": 8,
+   "sum": "0xf914a3cd",
+   "group": "lfo presets",
+   "name": "The entry of the browser's function for a key down."
+  },
+  {
+   "address": "0x8c0c0d28",
+   "length": 8,
+   "sum": "0x938137b8",
+   "group": "lfo presets",
+   "name": "The entry of the browser's function for a key down with shift."
+  },
+  {
+   "address": "0x8c0bf4b8",
+   "length": 8,
+   "sum": "0x8e2c6a48",
+   "group": "lfo presets",
+   "name": "The entry of the browser's function for a knob turned."
+  },
+  {
+   "address": "0x8d4ff18c",
+   "length": 8,
+   "sum": "0xbc20d369",
+   "group": "lfo presets",
+   "name": "The entry of the function that writes a sound's new name into the list of sounds."
+  },
+  {
+   "address": "0x8fc63df2",
+   "length": 8,
+   "sum": "0x58ae05bc",
+   "group": "lfo presets",
+   "name": "In the save popup's draw: the load of the address of the format its number is printed with."
+  }
+ ],
+ "image": [],
+ "tables": [
+  {
+   "file": "examples/lfo-presets/lfo_presets_table.s",
+   "part": "lfo presets",
+   "symbol": "op1f_boot_table",
+   "entries": [
+    {
+     "address": "0x8c0d6382",
+     "form": "call",
+     "target": "lfo_presets_open_place",
+     "does": "Opens the browser on our rows, which are the unit's with the presets behind them."
+    },
+    {
+     "address": "0x8c0b7606",
+     "form": "call",
+     "target": "lfo_presets_open_place",
+     "does": "The same for a drum sound."
+    },
+    {
+     "address": "0x8c0bff14",
+     "form": "jump",
+     "target": "lfo_presets_key",
+     "room": "lfo_presets_key_room",
+     "copies": 8,
+     "does": "Lift and drop are left alone over our rows; everything else goes on through the room."
+    },
+    {
+     "address": "0x8c0c0d28",
+     "form": "jump",
+     "target": "lfo_presets_shift_key",
+     "room": "lfo_presets_shift_key_room",
+     "copies": 8,
+     "does": "No folder of sounds is made from our rows; everything else goes on through the room."
+    },
+    {
+     "address": "0x8c0bf4b8",
+     "form": "jump",
+     "target": "lfo_presets_turn",
+     "room": "lfo_presets_turn_room",
+     "copies": 8,
+     "does": "Over our rows the second knob loads a preset; any other list goes on through the room."
+    },
+    {
+     "address": "0x8d4ff18c",
+     "form": "jump",
+     "target": "lfo_presets_name",
+     "room": "lfo_presets_name_room",
+     "copies": 8,
+     "does": "A preset of an LFO is renamed among ours; a sound goes on through the room."
+    },
+    {
+     "address": "0x8fc63df2",
+     "form": "load",
+     "target": "lfo_presets_format",
+     "does": "The same format, or the letters LFO while the popup is ours."
+    }
+   ]
+  }
+ ]
+}

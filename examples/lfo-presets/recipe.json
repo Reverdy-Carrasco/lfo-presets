@@ -1,0 +1,45 @@
+{
+  "about": "Presets for the LFOs, as the unit has them for its sounds. Shift and T4: the presets of each LFO stand in ochre beside it; the second knob loads them, T1 renames, T4 deletes. T4 held for two seconds saves. Other packs' LFOs join with lfo_presets.h.",
+  "name": "lfo presets",
+  "version": 1,
+  "interface": 1,
+  "build": "build_lfo_presets",
+  "sources": [
+    "examples/lfo-presets/lfo_presets.cpp",
+    "examples/lfo-presets/lfo_presets.s",
+    "examples/lfo-presets/lfo_presets_card.s",
+    "examples/lfo-presets/lfo_presets_table.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [
+    "op1f_lfo_presets_join"
+  ],
+  "pictures": [],
+  "card": {
+    "level": 6,
+    "frame": "lfo_presets_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "lfo_presets_input",
+    "folders": [
+      {
+        "name": "lfo-presets",
+        "place": "lfo-presets",
+        "shown": false
+      }
+    ],
+    "asks": [
+      {
+        "kind": "memory",
+        "name": "lfo-presets",
+        "bytes": 4096,
+        "align": 32
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

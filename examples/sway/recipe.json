@@ -1,0 +1,4 @@
+{"about":"A small LFO that joins lfo presets: the example of docs/for-pack-authors.md.","name":"sway","version":1,"interface":1,"build":"build_sway",
+"sources":["examples/sway/sway.cpp","examples/sway/sway_card.s"],"works_with":[],"serves":[],"exports":[],"pictures":[],
+"card":{"level":8,"frame":"sway_frame","pick":null,"pictures":false,"input":null,"folders":[],"asks":[{"kind":"lfo","name":"sway","drum":true,"shown":null,"wave":"sway_wave","cycles":3000}]},
+"marks":[],"named":true,"sum":true,"path":null}
